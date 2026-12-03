@@ -83,6 +83,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .row{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;font-weight:800;font-size:16px}
 .row span:last-child{white-space:nowrap}
 footer{max-width:560px;margin:8px auto 0;text-align:center;font-size:13px;color:var(--mute);line-height:1.6}
+/* הסיום: קצת עליי + הקישורים (כמו בדף ההרצאה) */
+.me{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center}
+.me img{width:140px;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:24px;border:4px solid var(--pink)}
+.bio{font-size:17px;color:var(--mute);display:flex;flex-direction:column;gap:12px}
+.bio b{color:var(--cream)}
+.box{background:var(--night);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.box h3{color:var(--cream)}
+.dafni{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}
+.dafni img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink);box-shadow:0 0 0 6px rgba(255,95,162,.18)}
+.dname{color:var(--pink2);font-weight:800;font-size:15px;margin-top:2px}
+@media (max-width:420px){ .me{grid-template-columns:1fr} .me img{width:min(100%,290px);margin:0 auto} }
 </style>
 </head>
 <body>
@@ -121,7 +132,7 @@ footer{max-width:560px;margin:8px auto 0;text-align:center;font-size:13px;color:
     </ul>
     <div class="do"><b>מה עושים:</b> שכירה? מעדכנת את טופס 101 בעבודה ומוסיפה את הילד. עצמאית? מכניסה אותו בדוח השנתי. שכחת? אפשר לקבל החזר מס עד 6 שנים אחורה.</div>
     <p class="note">לפי המס שאת משלמת: הנקודות רק מקטינות מס שאת כבר משלמת, אז הסכום המלא רק למי שמשלמת מספיק מס.</p>
-    <div class="links"><a class="lnk" target="_blank" rel="noopener" href="https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%94%D7%95%D7%A8%D7%94_%D7%9C%D7%99%D7%9C%D7%93_%D7%A2%D7%93_%D7%92%D7%99%D7%9C_5">כל הפרטים בכל זכות ←</a></div>
+    <div class="links"><a class="lnk" id="lnk-tax" target="_blank" rel="noopener" href="https://www.finupp.meitavdash.co.il/p/adi">לבדיקת החזר המס שלך ←</a></div>
     <button class="check" type="button">סימנתי ✓</button>
   </section>
 
@@ -236,6 +247,29 @@ footer{max-width:560px;margin:8px auto 0;text-align:center;font-size:13px;color:
     <h2 class="mid">שהכסף הזה יגדל<br>יחד עם הילדים</h2>
     <p style="font-size:17.5px">בהדרכה הקרובה שלי אני מראה איך אני בונה לבנות שלי חצי מיליון שקל עד גיל 18. שעה. ללא עלות.</p>
     <a class="cta ink" id="cta-webinar" href="https://academy.mominvest.co.il/r/webinar-hatavot" target="_blank" rel="noopener">לשריון מקום בהדרכה הקרובה</a>
+  </section>
+
+  <!-- 6. קצת עליי + הקישורים -->
+  <section class="scr dark">
+    <span class="tag">קצת עליי</span>
+    <div class="me">
+      <img src="../img/hatavot-adi.jpg" alt="עדי סומך" width="700" height="1050" loading="lazy">
+      <div><h3 style="font-size:28px">היי, אני עדי סומך 👋</h3><p style="color:var(--pink2);font-weight:800">אמא משקיעה</p></div>
+    </div>
+    <div class="bio">
+      <p>שש שנים אני עוסקת בדבר אחד: איך אמא בישראל בונה לילדים שלה עתיד כלכלי, <b>בלי להרוויח יותר, בלי להפוך למומחית פיננסית, ובלי לפספס את השנים הכי יפות של הילדים.</b></p>
+      <p>זיקקתי את כל מה שלמדתי למנגנון אחד פשוט, ומאז לימדתי אותו <b>אלפי אמהות בישראל</b>, שהתחילו לבנות רשת ביטחון למשפחה שלהן שמבוססת על נכסים.</p>
+    </div>
+    <div class="box">
+      <h3>הקהילה של אמא משקיעה</h3>
+      <p class="bio">כאן יוצאים המדריכים החינמיים, ותדעי ראשונה על כל מה שחדש.</p>
+      <a class="cta wa" id="cta-whatsapp-end" href="https://chat.whatsapp.com/IrwUx0BayJxI6jLWnw9wg5?mode=gi_t" target="_blank" rel="noopener">להצטרפות לקבוצת הווטסאפ</a>
+    </div>
+    <div class="box">
+      <div class="dafni"><img src="../img/hatavot-dafni.jpg" alt="דפני" width="200" height="200" loading="lazy"><div><h3>רוצה לעשות את זה יחד איתנו?</h3><p class="dname">דפני מחכה לך לשיחה קצרה</p></div></div>
+      <p class="bio">בליווי של אמא משקיעה עוברות יחד על כל הכסף של המשפחה, ובונות לו תוכנית. שיחה קצרה עם דפני תבדוק אם זה מתאים לך עכשיו.</p>
+      <a class="cta" id="cta-dafni" href="https://calendly.com/daphneweiss1997/30min?utm_source=hatavot&amp;utm_medium=guide" target="_blank" rel="noopener">לבדיקת התאמה לליווי</a>
+    </div>
   </section>
 
 </main>
