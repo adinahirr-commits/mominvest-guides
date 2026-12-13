@@ -94,6 +94,19 @@
   .dlg .dlg-close{margin-top:20px;background:var(--ink);color:#fff;border:none;border-radius:100px;padding:11px 28px;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
   .btn-guide{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(1rem,2vw,1.1rem);padding:17px 40px;border-radius:100px;box-shadow:0 20px 40px -20px rgba(239,85,165,.85);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
   .btn-guide:hover{transform:translateY(-2px);box-shadow:0 26px 48px -20px rgba(239,85,165,.95)}
+
+  /* הזמנה להדרכה הקרובה (13/12): הרשמה בלחיצה, השם והמייל כבר מהטופס של המדריך */
+  .wb{margin:clamp(26px,4vw,36px) auto 0;max-width:620px;background:#fff;border:2px solid var(--pink);border-radius:28px;padding:clamp(24px,4vw,34px) clamp(20px,4vw,34px);text-align:right}
+  .wb .when{display:inline-block;background:var(--pink-soft);color:#B3287A;font-weight:800;font-size:.95rem;border-radius:99px;padding:4px 14px}
+  .wb h2{font-weight:900;font-size:clamp(1.2rem,2.8vw,1.5rem);line-height:1.4;margin-top:12px}
+  .wb p{margin-top:8px;color:#3B3C52}
+  .wb input[type=text],.wb input[type=email],.wb input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;margin-top:10px;background:#fff;color:var(--ink)}
+  .wb .consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.9rem;font-weight:600;color:#6B6B7B}
+  .wb .consent input{width:22px;height:22px;flex:none;accent-color:var(--pink)}
+  .wb button{width:100%;margin-top:14px;font:inherit;font-weight:800;font-size:1.08rem;color:#fff;background:var(--pink);border:0;border-radius:99px;padding:15px 20px;cursor:pointer;min-height:48px}
+  .wb button:disabled{opacity:.6}
+  .wb .err{color:#C8264F;font-weight:700;margin-top:8px;display:none}
+  .wb .ok{font-weight:800;font-size:1.1rem;color:var(--ink);margin-top:10px}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -124,6 +137,22 @@ src="https://www.facebook.com/tr?id=1820166155346211&ev=Lead&noscript=1" alt="">
     <p class="lead">עוד כמה דקות הוא כבר מחכה לך בתיבה,<br>עם 7 התחנות שמחזירות לך כסף שכבר שלך.</p>
 
     <p class="tip"><b>טיפ קטן שיחסוך לך חיפוש:</b> המייל עם המדריך בדרך אלייך. אם הוא לא הגיע תוך כמה דקות, שווה להציץ בלשונית "קידומי מכירות" או בספאם — ולסמן אותו כ"לא ספאם", כדי שלא נפספס אחת את השנייה בפעם הבאה.</p>
+    <section class="wb" id="wb" hidden aria-label="הזמנה להדרכה">
+      <span class="when" id="wb-when"></span>
+      <h2>ועוד הזמנה אישית ממני: הדרכה חינמית</h2>
+      <p><b>איך לבנות לכל ילד גב כלכלי של חצי מיליון ש״ח מהכסף שכבר נכנס לכם הביתה.</b> בשעה אחת: כמה לשים בחודש לכל ילד, איפה, ומאיפה להביא את הכסף.</p>
+      <form id="wb-form" novalidate>
+        <div id="wb-known"></div>
+        <input type="text" id="wb-name" placeholder="השם שלך" autocomplete="given-name" hidden>
+        <input type="email" id="wb-email" placeholder="המייל שלך" autocomplete="email" dir="ltr" hidden>
+        <input type="tel" id="wb-phone" placeholder="הנייד שלך, כדי לשלוח לך את הלינק" autocomplete="tel" dir="ltr" required>
+        <div class="consent"><input type="checkbox" id="wb-c"><label for="wb-c">אני מאשרת לקבל תכנים מאמא משקיעה ויודעת שאוכל להסיר את עצמי בכל עת</label></div>
+        <button type="submit">שמרי לי מקום בהדרכה</button>
+        <p class="err" id="wb-err" role="alert"></p>
+      </form>
+      <p class="ok" id="wb-ok" hidden>נרשמת! הלינק יגיע אלייך למייל ולווטסאפ 💛</p>
+    </section>
+
 
     <section class="about" aria-label="מי אני">
       <div class="blob blob-a" aria-hidden="true"></div>
@@ -223,6 +252,48 @@ src="https://www.facebook.com/tr?id=1820166155346211&ev=Lead&noscript=1" alt="">
         fetch(TRACK, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body, keepalive:true}).catch(function(){});
       }
     } catch(e){}
+  })();
+</script>
+<script>
+  // ---- הזמנה להדרכה הקרובה. בכל מחזור חדש מעדכנים את WB (וגם ב-guide1/guide2 thanks), ואחרי until הכרטיס נעלם לבד.
+  (function(){
+    var WB = {w:'w1512', page:'webinar-1512', label:'יום שלישי, 15.12 ב-20:30', until:'2026-12-15T20:30:00+02:00'};
+    var GUIDE = 'guide1';
+    if(Date.now() >= Date.parse(WB.until)) return;
+    var box = document.getElementById('wb'); box.hidden = false;
+    document.getElementById('wb-when').textContent = WB.label;
+    var lead = {};
+    try { lead = JSON.parse(sessionStorage.getItem('mi_lead') || localStorage.getItem('mi_lead') || '{}') || {}; } catch(e){}
+    var nEl = document.getElementById('wb-name'), eEl = document.getElementById('wb-email');
+    if(lead.n && lead.e){ document.getElementById('wb-known').textContent = ''; }
+    else { nEl.hidden = false; eEl.hidden = false; nEl.value = lead.n || ''; eEl.value = lead.e || ''; }
+    var sent = false;
+    try { sent = localStorage.getItem('mi_wb_' + WB.w) === '1'; } catch(e){}
+    if(sent){ document.getElementById('wb-form').hidden = true; document.getElementById('wb-ok').hidden = false; }
+    document.getElementById('wb-form').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var err = document.getElementById('wb-err'); err.style.display = 'none';
+      function bad(m){ err.textContent = m; err.style.display = 'block'; }
+      var name = (lead.n || nEl.value).trim(), email = (lead.e || eEl.value).trim(), phone = document.getElementById('wb-phone').value.trim();
+      if(!name){ bad('רק שם, ואנחנו בפנים.'); return; }
+      if(email.indexOf('@') < 1){ bad('נראה שנפלה טעות קטנה במייל. אפשר לבדוק?'); return; }
+      if(phone.replace(/\D/g,'').length < 9){ bad('צריך מספר נייד תקין, כדי שנוכל לשלוח לך את הלינק.'); return; }
+      if(!document.getElementById('wb-c').checked){ bad('צריך לסמן את האישור כדי שאוכל לשלוח לך את הלינק.'); return; }
+      var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'רגע אחד, שומרת לך מקום…';
+      var p = new URLSearchParams();
+      p.set('name', name); p.set('email', email); p.set('phone', phone);
+      p.set('w', WB.w); p.set('page', WB.page); p.set('ref', GUIDE + '-thanks');
+      ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){
+        var v = ''; try { v = localStorage.getItem('mi_'+k) || ''; } catch(e){} if(v) p.set(k, v);
+      });
+      try { p.set('vid', localStorage.getItem('mi_vid') || ''); } catch(e){}
+      function done(){ try { localStorage.setItem('mi_wb_' + WB.w, '1'); } catch(e){}
+        document.getElementById('wb-form').hidden = true; document.getElementById('wb-ok').hidden = false; }
+      fetch('https://academy.mominvest.co.il/webinar-signup', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()})
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(j && j.ok){ done(); } else { throw 0; } })
+        .catch(function(){ btn.disabled = false; btn.textContent = 'שמרי לי מקום בהדרכה'; bad('משהו נתקע רגע אצלנו. אפשר לנסות שוב.'); });
+    });
   })();
 </script>
 </body>

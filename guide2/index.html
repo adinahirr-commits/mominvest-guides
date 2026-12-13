@@ -378,6 +378,7 @@ src="https://www.facebook.com/tr?id=1820166155346211&ev=PageView&noscript=1" alt
       if(v) params.set(k, v);
     });
     try { params.set('vid', localStorage.getItem('mi_vid') || ''); } catch(e){}
+    try { var _ld = JSON.stringify({n: params.get('name'), e: params.get('email')}); sessionStorage.setItem('mi_lead', _ld); localStorage.setItem('mi_lead', _ld); } catch(err){}
     var bodyStr = params.toString();
 
     // רשת ביטחון: יורים את הלידה כבר ברגע הלחיצה, בשליחה שלא תלויה בקריאת תגובת CORS.
