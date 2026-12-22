@@ -105,6 +105,43 @@
   .wb button:disabled{opacity:.6}
   .wb .err{color:#C8264F;font-weight:700;margin-top:8px;display:none}
   .wb .ok{font-weight:800;font-size:1.1rem;color:var(--ink);margin-top:10px}
+
+  /* ---- ההצעה לשיחה עם דפני (OTO), 22/12 ---- */
+  .prog{max-width:420px;margin:clamp(22px,3.4vw,30px) auto 0;text-align:right}
+  .prog .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem;color:#3B3C52}
+  .prog .bar{margin-top:8px;height:12px;border-radius:99px;background:#E6E8EE;overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:90%;border-radius:99px;background:linear-gradient(90deg,#9FD356,#5DBB63);transform-origin:right;animation:grow 1s var(--ease) .2s both}
+  @keyframes grow{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+  .oto{margin:clamp(26px,4vw,36px) auto 0;max-width:620px;background:#fff;border:2px solid var(--pink);border-radius:32px;padding:clamp(26px,5vw,40px) clamp(20px,4vw,36px);text-align:right;box-shadow:0 30px 60px -40px rgba(239,85,165,.55)}
+  .oto p{font-size:clamp(1rem,2vw,1.1rem);line-height:1.75;color:#3B3C52}
+  .oto p + p{margin-top:12px}
+  .oto .gap b{color:var(--ink)}
+  .oto h2{font-weight:900;font-size:clamp(1.25rem,2.9vw,1.6rem);line-height:1.4;margin-top:22px;text-wrap:balance}
+  .oto .not{margin-top:6px;font-weight:700;color:#B3287A}
+  .oto ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+  .oto li{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:clamp(1rem,2vw,1.08rem);line-height:1.55}
+  .oto li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:900;font-size:.9rem;color:var(--ink);margin-top:1px}
+  .oto .free{margin-top:20px;background:var(--pink-soft);border-radius:18px;padding:14px 18px;font-weight:700;color:var(--ink)}
+  .oto .what{margin-top:20px;background:var(--sky-soft);border-radius:18px;padding:16px 18px}
+  .oto .what b{display:block;font-weight:900;color:var(--ink);margin-bottom:4px}
+  .oto .quotes{margin-top:18px;display:grid;gap:10px}
+  .oto blockquote{background:#FBFAF7;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:.98rem;line-height:1.6;color:#3B3C52}
+  .oto blockquote span{display:block;margin-top:4px;font-weight:800;font-size:.88rem;color:var(--ink-soft)}
+  .oto form{margin-top:22px}
+  .oto input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;margin-top:10px;background:#fff;color:var(--ink)}
+  .oto input:focus{border-color:var(--pink);outline:none}
+  .oto .go{width:100%;margin-top:14px;font:inherit;font-weight:900;font-size:clamp(1.05rem,2.2vw,1.18rem);color:#fff;background:var(--pink);border:0;border-radius:99px;padding:17px 22px;cursor:pointer;min-height:54px;box-shadow:0 16px 30px -16px rgba(239,85,165,.9);transition:transform .2s var(--ease)}
+  .oto .go:hover{transform:translateY(-2px)}
+  .oto .go:disabled{opacity:.6}
+  .oto .micro{margin-top:10px;font-size:.9rem;font-weight:600;color:var(--ink-soft);text-align:center}
+  .oto .err{color:#C8264F;font-weight:700;margin-top:8px}
+  .oto .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .oto .cal{margin-top:18px}
+  .oto .cal h3{font-weight:900;font-size:1.2rem}
+  .oto #otoCalW{margin-top:10px;height:720px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .oto .done{margin-top:18px;text-align:center;font-weight:800;font-size:1.15rem;color:var(--ink)}
+  .oto .skip{display:block;margin:16px auto 0;text-align:center;font-weight:600;font-size:.95rem;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:520px){ .oto #otoCalW{height:760px} }
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -127,12 +164,61 @@ src="https://www.facebook.com/tr?id=1820166155346211&ev=Lead&noscript=1" alt="">
   <div class="wrap">
     <div class="logo"><img src="../assets/logo-ink.png" alt="אמא משקיעה — צמיחה, חופש, התפתחות"></div>
 
-    <div class="badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6"/></svg>
+    <div class="prog" aria-label="ההרשמה הושלמה, נשאר צעד אחד">
+      <div class="lbl"><span>ההרשמה הושלמה ✓</span><span>עוד צעד אחד</span></div>
+      <div class="bar"><i></i></div>
     </div>
 
-    <h1>יש! המדריך שלך<br>בדרך אלייך למייל 💛</h1>
-    <p class="lead">עוד כמה דקות הוא כבר מחכה לך בתיבה,<br>עם שתי הפעולות שלוקחות 5 דקות מהטלפון.</p>
+    <h1>רגע, לפני שאת<br>פותחת את המדריך…</h1>
+    <p class="lead">המדריך עם שתי הפעולות כבר בדרך למייל שלך.<br>אבל יש לי הצעה קצרה שתקצר לך את הדרך<br>לשקט ולביטחון הכלכלי של המשפחה.</p>
+
+    <section class="oto" id="oto" aria-label="שיחת ייעוץ עם דפני">
+      <div class="gap">
+        <p>המדריך ייתן לך את הצעד הראשון<br>לעתיד של הילדים.</p>
+        <p><b>אבל הוא לא יודע כמה נכנס אצלכם,<br>מה התזרים שלך ומה כבר יש לכם.</b></p>
+        <p>אפשר להמשיך לבד ולנחש,<br>או שנעשה את הסדר הזה יחד.</p>
+      </div>
+
+      <h2>אני מזמינה אותך לשיחת ייעוץ קצרה עם דפני מהצוות שלי</h2>
+      <p class="not">ושתדעי, זו ממש לא עוד שיחת מכירה.</p>
+      <ul>
+        <li>נבדוק יחד איפה את עומדת היום עם הכסף של המשפחה</li>
+        <li>נבין מה הצעד הנכון עבורך עכשיו</li>
+        <li>ואם הליווי של אמא משקיעה מתאים לך, נשריין לך מקום בקבוצה הקרובה</li>
+      </ul>
+
+      <p class="free">השיחה בלי עלות ובלי שום התחייבות.<br>ביומן של דפני יש מספר מקומות מוגבל, והקבוצה הקרובה היא של 15 משתתפות בלבד.</p>
+
+      <div class="what">
+        <b>מה זה הליווי של אמא משקיעה?</b>
+        <p>ליווי של חודשיים, חודש תכנון וחודש ביצוע, שבסופו יש לך הוראת קבע שרצה כל חודש, מהסכום שהתזרים שלך הגדיר, לתוך הרכב אישי שמתאים למטרות שלך, עם כרית ביטחון במקום נזיל, וכמעט 0 התעסקות.</p>
+      </div>
+
+      <div class="quotes" aria-label="מה מספרות אמהות שכבר עברו את הדרך">
+        <blockquote>"מצאתי מעל 200 אלף ₪ שלא ידעתי שיש לי."<span>אלומה</span></blockquote>
+        <blockquote>"איפה הייתי אז ואיפה אני היום. קניתי דירה לילדים שעוד אין לי."<span>שירה שרף</span></blockquote>
+        <blockquote>"אני עכשיו יודעת שאני יכולה לנהל את העתיד הכלכלי שלי, וזה לא מפחיד כמו שזה נשמע. זה נתן לי פשוט ביטחון."<span>בר ישראלי</span></blockquote>
+      </div>
+
+      <form id="otoForm" novalidate>
+        <input type="text" id="otoName" placeholder="השם שלך" autocomplete="name" maxlength="80" hidden>
+        <input type="tel" id="otoPhone" placeholder="הנייד שלך" autocomplete="tel" dir="ltr" inputmode="tel" maxlength="20" required aria-label="הנייד שלך">
+        <input type="text" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="go" id="otoBtn">כן, אני רוצה שיחה עם דפני</button>
+        <p class="err" id="otoErr" role="alert" hidden></p>
+        <p class="micro">לוקח דקה. מיד אחרי זה נפתח לך היומן לבחירת מועד שנוח לך. בלי עלות ובלי התחייבות.</p>
+      </form>
+
+      <div class="cal" id="otoCal" hidden>
+        <h3><span id="otoFirst"></span>עוד צעד קטן 👇</h3>
+        <p>בחרי ביומן של דפני מועד שנוח לך לשיחה. הפרטים שלך כבר ממולאים.</p>
+        <div id="otoCalW"></div>
+        <p class="micro">לא מתאים לך לבחור עכשיו? הכל בסדר, הפרטים שלך אצל דפני והיא תחזור אלייך.</p>
+      </div>
+      <p class="done" id="otoDone" hidden>קבענו! 💛<br>דפני תתקשר אלייך בשעה שבחרת. אישור עם כל הפרטים מחכה לך במייל.</p>
+
+      <a class="skip" href="#wa" id="otoSkip">לא תודה, אני מעדיפה להמשיך לבד עם המדריך</a>
+    </section>
 
     <p class="tip"><b>טיפ קטן שיחסוך לך חיפוש:</b> אם הוא לא הגיע תוך כמה דקות, שווה להציץ בלשונית "קידומי מכירות" או בספאם — ולסמן אותו כ"לא ספאם", כדי שלא נפספס אחת את השנייה בפעם הבאה.</p>
     <section class="wb" id="wb" hidden aria-label="הזמנה להדרכה">
@@ -167,7 +253,7 @@ src="https://www.facebook.com/tr?id=1820166155346211&ev=Lead&noscript=1" alt="">
       <div class="creed">אני מאמינה שלכל אמא מגיעה רשת ביטחון כלכלית משלה, שנבנית מנכסים שעובדים בשבילה ומגישה של מנכ״לית לכסף של המשפחה. זה בדיוק מה שאנחנו בונות כאן, צעד קטן אחרי צעד קטן 💛</div>
     </section>
 
-    <section class="wa-card">
+    <section class="wa-card" id="wa">
       <div class="blob blob-w" aria-hidden="true"></div>
       <h2>ועוד צעד קטן:</h2>
       <p>להצטרף לקבוצה החינמית של אמא משקיעה,<br>שם קורים הדברים הכי טובים:<br>עוד צעדים קטנים בדיוק כמו זה,<br>כאלה שלוקחים כמה דקות ומזיזים למשפחה ולילדים שלך עשרות אלפי שקלים לעתיד.</p>
@@ -291,6 +377,81 @@ src="https://www.facebook.com/tr?id=1820166155346211&ev=Lead&noscript=1" alt="">
         .then(function(r){ return r.json(); })
         .then(function(j){ if(j && j.ok){ done(); } else { throw 0; } })
         .catch(function(){ btn.disabled = false; btn.textContent = 'שמרי לי מקום בהדרכה'; bad('משהו נתקע רגע אצלנו. אפשר לנסות שוב.'); });
+    });
+  })();
+</script>
+<script>
+  // ---- ההצעה לשיחה עם דפני (OTO): טלפון, ליד אצל דפני (/livui/api/fit, מקור premium-*), ואז היומן שלה בתוך הדף.
+  (function(){
+    var GUIDE = 'guide2';
+    var API = 'https://academy.mominvest.co.il/livui/api/fit';
+    var BOOKED = 'https://academy.mominvest.co.il/livui/api/fit-booked';
+    var TRACK = 'https://academy.mominvest.co.il/guide-hit';
+    var CAL = 'https://calendly.com/daphneweiss1997/30min';
+    var local = /^(localhost|127\.|0\.0\.0\.0|$)/.test(location.hostname) || location.protocol === 'file:';
+    function ls(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
+    function utm(){ var o = {}; ['utm_source','utm_medium','utm_campaign','utm_content','ref'].forEach(function(k){ var v = ls('mi_'+k); if(v) o[k] = v; }); return o; }
+    function hit(page){
+      if(local) return;
+      try { var p = new URLSearchParams(utm()); p.set('page', page); p.set('vid', ls('mi_vid')); var b = p.toString();
+        if(!navigator.sendBeacon || !navigator.sendBeacon(TRACK, new Blob([b], {type:'application/x-www-form-urlencoded'})))
+          fetch(TRACK, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b, keepalive:true}).catch(function(){});
+      } catch(e){}
+    }
+    var lead = {};
+    try { lead = JSON.parse(sessionStorage.getItem('mi_lead') || localStorage.getItem('mi_lead') || '{}') || {}; } catch(e){}
+    var form = document.getElementById('otoForm'), cal = document.getElementById('otoCal'), done = document.getElementById('otoDone');
+    var nEl = document.getElementById('otoName'), pEl = document.getElementById('otoPhone'), btn = document.getElementById('otoBtn'), err = document.getElementById('otoErr');
+    if(!form) return;
+    if(!(lead.n && String(lead.n).trim().length >= 2)) nEl.hidden = false;
+    var KEY = 'mi_oto_' + GUIDE;
+    function store(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+    function showDone(){ form.hidden = true; cal.hidden = true; done.hidden = false; document.getElementById('otoSkip').hidden = true; }
+    function showCal(o, quiet){
+      form.hidden = true; done.hidden = true; cal.hidden = false;
+      document.getElementById('otoFirst').textContent = o.first ? o.first + ', ' : '';
+      var qp = {name:o.name, a1:'+972' + o.phone.replace(/^0/, ''), hide_gdpr_banner:'1', utm_source:GUIDE + '-thanks', utm_medium:(utm().utm_source || 'site'), utm_content:o.fid || ''};
+      if(o.email) qp.email = o.email;
+      var url = CAL + '?' + Object.keys(qp).map(function(k){ return k + '=' + encodeURIComponent(qp[k]); }).join('&');
+      var box = document.getElementById('otoCalW');
+      function mount(){ if(window.Calendly && Calendly.initInlineWidget){ box.innerHTML = ''; Calendly.initInlineWidget({url:url, parentElement:box}); }
+        else { box.innerHTML = '<iframe src="' + url.replace(/"/g,'&quot;') + '&embed_type=Inline" style="width:100%;height:100%;border:0" title="היומן של דפני"></iframe>'; } }
+      if(window.Calendly) mount(); else { var s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true; s.onload = mount; s.onerror = mount; document.head.appendChild(s); }
+      if(!quiet) try { cal.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){}
+    }
+    window.addEventListener('message', function(e){
+      if(!e.data || typeof e.data !== 'object' || e.data.event !== 'calendly.event_scheduled') return;
+      var o = {}; try { o = JSON.parse(ls(KEY) || '{}'); } catch(x){}
+      o.booked = 1; store(o);
+      if(o.fid && !local) fetch(BOOKED, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fid:o.fid}), keepalive:true}).catch(function(){});
+      try { if(window.fbq) fbq('track', 'Schedule', {content_name:GUIDE + '-thanks'}); } catch(x){}
+      hit('thanks-oto-booked'); showDone();
+    });
+    try { var prev = JSON.parse(ls(KEY) || 'null'); if(prev && prev.phone){ if(prev.booked) showDone(); else showCal(prev, true); } } catch(e){}
+    hit('thanks-oto-view');
+    pEl.addEventListener('focus', function once(){ hit('thanks-oto-start'); pEl.removeEventListener('focus', once); });
+    document.getElementById('otoSkip').addEventListener('click', function(){ hit('thanks-oto-skip'); });
+    function fail(m, el){ err.textContent = m; err.hidden = false; if(el) try { el.focus(); } catch(e){} }
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault(); err.hidden = true;
+      var name = String((lead.n && String(lead.n).trim().length >= 2) ? lead.n : nEl.value).trim();
+      var phone = pEl.value.trim().replace(/[^\d+]/g, '').replace(/^\+/, '').replace(/^00/, '');
+      if(phone.indexOf('972') === 0 && phone.length >= 11) phone = '0' + phone.slice(3);
+      if(name.length < 2) return fail('איך קוראים לך? רק שם, ואנחנו בפנים.', nEl);
+      if(!/^0\d{8,9}$/.test(phone)) return fail('הטלפון לא נראה תקין. 10 ספרות, למשל 050-0000000.', pEl);
+      var email = String(lead.e || '').trim().toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) email = '';
+      var o = {first:name.split(' ')[0], name:name, phone:phone, email:email};
+      if(form.querySelector('.hp').value){ showCal(o); return; }
+      btn.disabled = true; var old = btn.textContent; btn.textContent = 'רגע, פותחת את היומן…';
+      var payload = Object.assign({name:name, phone:phone, email:email, source:'premium-' + GUIDE, page:GUIDE + '-thanks'}, utm());
+      function finish(res){ o.fid = (res && res.fid) || ''; store(o);
+        try { if(window.fbq) fbq('track', 'Contact', {content_name:GUIDE + '-thanks'}); } catch(e){}
+        hit('thanks-oto-send'); btn.disabled = false; btn.textContent = old; showCal(o); }
+      if(local){ finish({}); return; }
+      fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), keepalive:true})
+        .then(function(r){ return r.json().catch(function(){ return {ok:r.ok}; }); })
+        .then(function(res){ if(res && res.ok === false && res.error === 'invalid'){ btn.disabled = false; btn.textContent = old; return fail('משהו בפרטים לא תקין. בדקי את השם והטלפון.', pEl); } finish(res); })
+        .catch(function(){ btn.disabled = false; btn.textContent = old; fail('לא הצלחנו לשלוח. נסי שוב בעוד רגע.'); });
     });
   })();
 </script>
